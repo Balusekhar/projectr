@@ -1,3 +1,5 @@
+import { GetStartedButton } from "@/components/GetStartedButton";
+
 export function Header() {
   return (
     <header className="flex justify-between items-center py-6 md:px-12 xl:px-20 max-w-[1400px] w-full mx-auto relative z-50 bg-transparent">
@@ -23,9 +25,7 @@ export function Header() {
         ))}
       </nav>
       <div>
-        <button className="bg-primary hover:bg-blue-700 text-white px-6 py-3 rounded-full font-medium text-sm transition-colors shadow-md shadow-blue-500/20">
-          Get Started
-        </button>
+        <GetStartedButton />
       </div>
     </header>
   );
