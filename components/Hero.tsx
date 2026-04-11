@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowUpRight, Plus } from "lucide-react";
 import Image from "next/image";
 import { useEffect } from "react";
