@@ -11,8 +11,8 @@ export function Header() {
         </div>
         ProjectR
       </div>
-      <nav className="hidden lg:flex items-center bg-[#FAFAFA] rounded-full p-1.5 gap-1 text-sm font-medium shadow-sm">
-        <div className="flex items-center gap-2 text-primary font-semibold bg-[#EFF4FF] px-4 py-2 rounded-full cursor-pointer">
+      <nav className="hidden lg:flex items-center rounded-full bg-muted/50 p-1.5 gap-1 text-sm font-medium shadow-sm ring-1 ring-border/60">
+        <div className="flex items-center gap-2 rounded-full bg-primary-light px-4 py-2 font-semibold text-primary cursor-pointer">
           <span className="w-1.5 h-1.5 bg-primary rounded-full" /> Home
         </div>
         {["Features", "About", "Pricing", "Blog", "All pages"].map((item) => (

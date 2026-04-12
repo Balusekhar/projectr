@@ -8,8 +8,8 @@ import { useRouter } from "next/navigation";
 const checkUserIfExists = async () => {
   const supabase = createClient();
   const { data, error } = await supabase.auth.getUser();
-  if (error) return false; // guest: AuthSessionMissingError, etc.
-  return true;
+  if (error) return false;
+  return Boolean(data.user);
 };
 
 export function GetStartedButton() {
@@ -20,7 +20,7 @@ export function GetStartedButton() {
     setPending(true);
     const userExists = await checkUserIfExists();
     if (userExists) {
-      router.push("/dashboard");
+      router.push("/onboarding");
       setPending(false);
       return;
     }
@@ -29,7 +29,7 @@ export function GetStartedButton() {
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
+          redirectTo: `${window.location.origin}/auth/callback?next=/onboarding`,
         },
       });
       if (error) throw error;
@@ -49,7 +49,7 @@ export function GetStartedButton() {
       type="button"
       disabled={pending}
       onClick={handleGoogleLogin}
-      className="bg-primary hover:bg-primary/90 disabled:opacity-70 text-white px-6 py-3 rounded-full font-medium text-sm transition-colors shadow-md shadow-primary/20">
+      className="bg-primary hover:bg-primary/90 disabled:opacity-70 text-primary-foreground px-6 py-3 rounded-full font-medium text-sm transition-colors shadow-md shadow-primary/20">
       {pending ? "Redirecting…" : "Get Started"}
     </button>
   );

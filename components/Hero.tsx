@@ -47,16 +47,16 @@ export function Hero() {
               Find Jobs <br />
               Before Others<br />
               <div className="flex items-center gap-6 mt-4">
-                <span className="w-12 h-[2px] bg-gray-400 block"></span>
+                <span className="block h-0.5 w-12 bg-border" />
                 <span className="text-muted text-5xl md:text-6xl xl:text-[70px]">With Job Alerts</span>
               </div>
             </h1>
             
             <div className="pt-4">
-              <button className="bg-primary-light text-primary hover:bg-blue-100 font-semibold py-2 pl-8 pr-2 rounded-full flex items-center gap-6 transition-colors shadow-sm w-fit text-lg">
+              <button className="flex w-fit items-center gap-6 rounded-full bg-primary-light py-2 pr-2 pl-8 text-lg font-semibold text-primary shadow-sm transition-colors hover:bg-primary-light/80">
                 Get Started Free
-                <span className="bg-primary rounded-full p-3 flex items-center justify-center">
-                  <ArrowUpRight className="w-5 h-5 text-white" strokeWidth={2.5} />
+                <span className="flex items-center justify-center rounded-full bg-primary p-3">
+                  <ArrowUpRight className="size-5 text-primary-foreground" strokeWidth={2.5} />
                 </span>
               </button>
             </div>
@@ -96,7 +96,7 @@ export function Hero() {
             className="flex flex-col gap-10 lg:col-span-3 pt-10 xl:pl-10 relative z-20"
           >
             <div className="flex flex-col gap-6">
-              <Plus className="w-12 h-12 text-blue-400 font-light" strokeWidth={1} />
+              <Plus className="size-12 font-light text-primary/60" strokeWidth={1} />
               <p className="text-lg md:text-xl text-foreground/80 font-normal leading-relaxed max-w-[280px]">
                 We monitor hundreds of job boards, identify relevant openings early, tailor your resume for the best-fit roles, and notify you instantly.
               </p>
