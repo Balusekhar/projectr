@@ -16,7 +16,9 @@ export function Header() {
           <span className="w-1.5 h-1.5 bg-primary rounded-full" /> Home
         </div>
         {["Features", "About", "Pricing", "Blog", "All pages"].map((item) => (
-          <div key={item} className="relative group flex items-center px-4 py-2 cursor-pointer text-muted hover:text-foreground transition-colors overflow-hidden rounded-full">
+          <div
+            key={item}
+            className="relative group flex items-center px-4 py-2 cursor-pointer text-muted hover:text-foreground transition-colors overflow-hidden rounded-full">
             <span className="absolute left-2.5 top-1/2 w-1.5 h-1.5 bg-foreground rounded-full opacity-0 -translate-y-[300%] group-hover:-translate-y-1/2 transition-all duration-300 ease-out" />
             <span className="transition-transform duration-300 ease-out group-hover:translate-x-2">
               {item}

@@ -2,12 +2,11 @@
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
-
 export default function DashboardPage() {
   const router = useRouter();
   const handleSignOut = async () => {
     const supabase = createClient();
-    const { error } = await supabase.auth.signOut({ scope: 'local' })
+    const { error } = await supabase.auth.signOut({ scope: "local" });
     if (error) throw error;
     router.push("/");
   };
