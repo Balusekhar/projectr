@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { OnboardingWizard } from "@/components/onboarding/onboarding-wizard";
+
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ export default function OnboardingPage() {
           </Link>
         </header>
         <main className="flex flex-1 flex-col pb-10">
-          <OnboardingWizard />
+          Hello World
         </main>
       </div>
     </div>
