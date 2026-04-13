@@ -4,7 +4,7 @@ import Link from "next/link";
 
 
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { MultiStepForm } from "./components/MultiStepForm";
 
 export default function OnboardingPage() {
   return (
@@ -13,21 +13,15 @@ export default function OnboardingPage() {
         className="pointer-events-none fixed inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:24px_32px] opacity-50 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,black_45%,transparent)]"
         aria-hidden
       />
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-lg flex-col px-4 py-10 md:px-6">
-        <header className="mb-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-            <span className="inline-flex size-2 rounded-full bg-primary" />
-            <span>ProjectR</span>
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-lg flex-col px-4 py-8 md:px-6">
+        <header className="mb-6 flex items-center justify-center gap-4 w-full">
+          <div className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+            <span className="inline-flex size-3 rounded-full bg-primary" />
+            <span>ProjectR Onboarding</span>
           </div>
-          <Link
-            href="/"
-            className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
-          >
-            Home
-          </Link>
         </header>
-        <main className="flex flex-1 flex-col pb-10">
-          Hello World
+        <main className="flex flex-1 flex-col justify-center pb-10">
+          <MultiStepForm />
         </main>
       </div>
     </div>

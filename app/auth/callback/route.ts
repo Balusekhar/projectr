@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 // The client you created from the Server-Side Auth instructions
 import { createClient } from '@/lib/supabase/server';
+import prisma from "@/lib/prisma";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url)
@@ -16,6 +17,21 @@ export async function GET(request: Request) {
     const supabase = await createClient()
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (!error) {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user && user.email) {
+        // Query Prisma for the true onboarding status to dynamically hijack 'next' routing
+        const dbUser = await prisma.users.findUnique({
+          where: { email: user.email },
+          select: { onboardingStatus: true }
+        });
+        
+        if (dbUser?.onboardingStatus) {
+           next = '/dashboard';
+        } else {
+           next = '/onboarding';
+        }
+      }
+
       const forwardedHost = request.headers.get('x-forwarded-host') // original origin before load balancer
       const isLocalEnv = process.env.NODE_ENV === 'development'
       if (isLocalEnv) {

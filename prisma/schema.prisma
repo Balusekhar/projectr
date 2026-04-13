@@ -41,11 +41,11 @@ model users {
   visaSponsorship    Boolean           @default(false)
   employment_type_id Int
   experience_id      Int
-  job_role_id        Int
+
   work_location_id   Int
   employment_types   employment_types  @relation(fields: [employment_type_id], references: [id])
   experience_levels  experience_levels @relation(fields: [experience_id], references: [id])
-  job_roles          job_roles         @relation(fields: [job_role_id], references: [id])
+  job_roles          job_roles[]
   work_locations     work_locations    @relation(fields: [work_location_id], references: [id])
 }
 

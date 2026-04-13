@@ -56,7 +56,7 @@ export function Hero() {
               <button className="flex w-fit items-center gap-6 rounded-full bg-primary-light py-2 pr-2 pl-8 text-lg font-semibold text-primary shadow-sm transition-colors hover:bg-primary-light/80">
                 Get Started Free
                 <span className="flex items-center justify-center rounded-full bg-primary p-3">
-                  <ArrowUpRight className="size-5 text-primary-foreground" strokeWidth={2.5} />
+                  <ArrowUpRight className="size-5 text-[var(--button-text)]" strokeWidth={2.5} />
                 </span>
               </button>
             </div>
