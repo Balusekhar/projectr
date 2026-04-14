@@ -26,7 +26,7 @@ model job_roles {
   id      Int     @id @default(autoincrement())
   jobRole String  @db.VarChar(255)
   users   users[]
-  jobroles jobs[]
+  jobs    jobs[]
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
@@ -74,10 +74,9 @@ model jobs {
   location           String    @db.VarChar(255)
   visaSponsorship    Boolean   @default(false)
   jobSkills          String[]  @db.VarChar(255)
-  jobRoleId          Int
-  jobRole            job_roles        @relation(fields: [jobRoleId], references: [id])
+  job_roles          job_roles[]
 
-    // ownership / source
+  // ownership / source
   source_id          Int
   source             job_sources        @relation(fields: [source_id], references: [id])
   applicationUrl     String?   @db.VarChar(1000)
