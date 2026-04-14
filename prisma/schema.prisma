@@ -73,6 +73,7 @@ model jobs {
   description        Json
   location           String    @db.VarChar(255)
   visaSponsorship    Boolean   @default(false)
+  jobSkills          String[]  @db.VarChar(255)
   jobRoleId          Int
   jobRole            job_roles        @relation(fields: [jobRoleId], references: [id])
 
