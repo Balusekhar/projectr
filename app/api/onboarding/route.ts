@@ -69,10 +69,10 @@ export async function POST(request: NextRequest) {
                 lastname,
                 linkedinUrl: linkedinUrl || null,
                 visaSponsorship,
-                work_location_id: workLocationId,
-                employment_type_id: employmentTypeId,
-                experience_id: experienceId,
-                job_roles: {
+                workLocationId,
+                employmentTypeId,
+                experienceId,
+                jobRoles: {
                     set: targetedRoles.map(id => ({ id }))
                 },
                 onboardingStatus: true
@@ -83,10 +83,10 @@ export async function POST(request: NextRequest) {
                 lastname,
                 linkedinUrl: linkedinUrl || null,
                 visaSponsorship,
-                work_location_id: workLocationId,
-                employment_type_id: employmentTypeId,
-                experience_id: experienceId,
-                job_roles: {
+                workLocationId,
+                employmentTypeId,
+                experienceId,
+                jobRoles: {
                     connect: targetedRoles.map(id => ({ id }))
                 },
                 onboardingStatus: true

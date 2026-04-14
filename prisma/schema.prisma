@@ -12,6 +12,7 @@ model employment_types {
   id             Int     @id @default(autoincrement())
   employmentType String  @db.VarChar(255)
   users          users[]
+  jobs           jobs[]
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
@@ -31,8 +32,9 @@ model job_roles {
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model users {
-  id                 BigInt            @id @default(autoincrement())
-  created_at         DateTime          @default(now()) @db.Timestamptz(6)
+  id                 Int               @id @default(autoincrement())
+  createdAt          DateTime          @default(now()) @db.Timestamptz(6)
+  updatedAt          DateTime          @updatedAt @db.Timestamptz(6)
   email              String            @unique @db.VarChar
   firstname          String?
   lastname           String?
@@ -40,14 +42,14 @@ model users {
   onboardingStatus   Boolean?
   linkedinUrl        String?
   visaSponsorship    Boolean           @default(false)
-  employment_type_id Int
-  experience_id      Int
+  employmentTypeId   Int
+  experienceId       Int
+  workLocationId     Int
 
-  work_location_id   Int
-  employment_types   employment_types  @relation(fields: [employment_type_id], references: [id])
-  experience_levels  experience_levels @relation(fields: [experience_id], references: [id])
-  job_roles          job_roles[]
-  work_locations     work_locations    @relation(fields: [work_location_id], references: [id])
+  employmentType     employment_types  @relation(fields: [employmentTypeId], references: [id])
+  experienceLevel    experience_levels @relation(fields: [experienceId], references: [id])
+  workLocation       work_locations    @relation(fields: [workLocationId], references: [id])
+  jobRoles           job_roles[]
 }
 
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
@@ -55,30 +57,37 @@ model work_locations {
   id           Int     @id @default(autoincrement())
   workLocation String  @db.VarChar(255)
   users        users[]
+  jobs         jobs[]
 }
 
 model job_sources {
-  id                 Int      @id @default(autoincrement())
-  sourceName         String   @unique @db.VarChar(100) // linkedin, greenhouse, lever, indeed
-  jobs               jobs[]
+  id         Int      @id @default(autoincrement())
+  sourceName String   @unique @db.VarChar(100)
+  jobs       jobs[]
 }
 
 model jobs {
-  id                 BigInt    @id @default(autoincrement())
-  created_at         DateTime  @default(now()) @db.Timestamptz(6)
-  updated_at         DateTime  @updatedAt @db.Timestamptz(6)
+  id               BigInt    @id @default(autoincrement())
+  createdAt        DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt        DateTime  @updatedAt @db.Timestamptz(6)
 
-  // main posting data
-  title              String    @db.VarChar(255)
-  description        String    @db.VarChar(2000)
-  location           String    @db.VarChar(255)
-  visaSponsorship    Boolean   @default(false)
-  jobSkills          String[]  @db.VarChar(255)
-  job_roles          job_roles[]
+  title            String    @db.VarChar(255)
+  description      String    @db.Text
+  location         String    @db.VarChar(255)
+  visaSponsorship  Boolean   @default(false)
+  jobSkills        String[]
 
-  // ownership / source
-  source_id          Int
-  source             job_sources        @relation(fields: [source_id], references: [id])
-  applicationUrl     String?   @db.VarChar(1000)
-  company            String     
+  jobRoles         job_roles[]
+
+  workLocationId   Int
+  workLocation     work_locations    @relation(fields: [workLocationId], references: [id])
+
+  employmentTypeId Int
+  employmentType   employment_types  @relation(fields: [employmentTypeId], references: [id])
+
+  sourceId         Int
+  source           job_sources       @relation(fields: [sourceId], references: [id])
+
+  applicationUrl   String?   @db.VarChar(1000)
+  company          String    @db.VarChar(255)
 }
