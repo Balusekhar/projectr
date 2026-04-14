@@ -70,7 +70,7 @@ model jobs {
 
   // main posting data
   title              String    @db.VarChar(255)
-  description        Json
+  description        String    @db.VarChar(2000)
   location           String    @db.VarChar(255)
   visaSponsorship    Boolean   @default(false)
   jobSkills          String[]  @db.VarChar(255)
