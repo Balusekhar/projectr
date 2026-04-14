@@ -45,6 +45,7 @@ export function MultiStepForm() {
   const [submitting, setSubmitting] = useState(false);
   const [userEmail, setUserEmail] = useState("");
 
+  console.log(options);
   useEffect(() => {
     const fetchSession = async () => {
       const { data: { session } } = await supabase.auth.getSession();
@@ -159,11 +160,11 @@ export function MultiStepForm() {
   };
 
   if (loading) {
-    return <div className="p-8 text-center text-muted-foreground animate-pulse">Loading setup...</div>;
+    return <div className="p-8 text-center text-muted-foreground animate-pulse">Loading....</div>;
   }
 
   if (!options) {
-    return <div className="p-8 text-center text-destructive">Failed to load options</div>;
+    return <div className="p-8 text-center text-destructive">Failed to load</div>;
   }
 
   const roleOptions: Option[] = options.jobRoles.map((r) => ({
@@ -283,7 +284,17 @@ export function MultiStepForm() {
                     onValueChange={(val) => setFormData({ ...formData, workLocationId: val || "" })}
                   >
                     <SelectTrigger id="workLocation" className={`w-full h-12 ${errors.workLocationId ? "border-destructive focus:ring-destructive/50" : ""}`}>
-                      <SelectValue placeholder="Select location" />
+                      <SelectValue placeholder="Select location">
+                        {(value) => {
+                          if (value == null || value === "") {
+                            return "Select location";
+                          }
+                          const loc = options.workLocations.find(
+                            (l) => String(l.id) === String(value),
+                          );
+                          return loc?.workLocation ?? "";
+                        }}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       {options.workLocations.map((loc) => (

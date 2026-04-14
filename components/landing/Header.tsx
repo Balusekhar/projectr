@@ -1,4 +1,4 @@
-import { GetStartedButton } from "@/components/GetStartedButton";
+import { GetStartedButton } from "@/components/landing/GetStartedButton";
 
 export function Header() {
   return (

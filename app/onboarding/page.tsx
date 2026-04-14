@@ -1,10 +1,6 @@
 "use client";
 
-import Link from "next/link";
-
-
-import { buttonVariants } from "@/components/ui/button";
-import { MultiStepForm } from "./components/MultiStepForm";
+import { MultiStepForm } from "@/components/onboarding/MultiStepForm";
 
 export default function OnboardingPage() {
   return (
