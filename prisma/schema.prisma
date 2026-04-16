@@ -61,9 +61,10 @@ model work_locations {
 }
 
 model job_sources {
-  id         Int      @id @default(autoincrement())
-  sourceName String   @unique @db.VarChar(100)
-  jobs       jobs[]
+  id           Int      @id @default(autoincrement())
+  sourceName   String   @unique @db.VarChar(100)
+  searchString String   @default("") @db.VarChar(255)
+  jobs         jobs[]
 }
 
 model jobs {
