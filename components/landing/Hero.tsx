@@ -34,7 +34,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0 h-[120%] lg:h-[800px] w-full pointer-events-none">
       </div>
       <div className="max-w-[1400px] w-full mx-auto px-6 md:px-12 xl:px-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center lg:items-start relative z-10 pt-16 xl:pt-24 pb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center lg:items-start relative z-10 pt-16 xl:pt-24 pb-4 lg:pb-2">
           
           {/* Left Column */}
           <motion.div 
@@ -43,11 +43,11 @@ export function Hero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col gap-10 lg:col-span-5 relative z-20"
           >
-            <h1 className="text-6xl md:text-7xl xl:text-[80px] font-medium tracking-tight leading-[1.05] text-foreground">
-              Find Jobs <br />
+            <h1 className="text-6xl md:text-7xl xl:text-[80px] tracking-tight leading-[1.05] text-foreground">
+              Apply Jobs <br />
               Before Others<br />
               <div className="flex items-center gap-6 mt-4">
-                <span className="block h-0.5 w-12 bg-border" />
+                <span className="block h-1 w-12 bg-border" />
                 <span className="text-muted text-5xl md:text-6xl xl:text-[70px]">With Job Alerts</span>
               </div>
             </h1>
@@ -67,7 +67,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="lg:col-span-4 relative z-50 flex justify-center items-start pointer-events-none overflow-visible min-h-[700px]"
+            className="lg:col-span-4 relative z-50 flex justify-center items-start pointer-events-none overflow-visible min-h-[500px] lg:min-h-[650px]"
             style={{
               x: translateX,
               y: translateY,
@@ -76,9 +76,9 @@ export function Hero() {
               perspective: 1000
             }}
           >
-            <div className="absolute -top-[10%] left-[40%] -translate-x-1/2 w-[800px]">
+            <div className="absolute -top-[10%] left-[30%] -translate-x-1/2 w-[800px]">
               <Image 
-                src="/iphoneMock.png" 
+                src="/mock.png" 
                 alt="App Mockup" 
                 width={1599} 
                 height={1489} 
