@@ -1,25 +1,29 @@
 "use client";
 
-import { MultiStepForm } from "@/components/onboarding/MultiStepForm";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function OnboardingPage() {
+  const [pending, setPending] = useState(false);
+  const router = useRouter();
+
+  async function handleLogout() {
+    setPending(true);
+    await authClient.signOut();
+    router.push("/");
+  }
+
   return (
-    <div className="relative min-h-screen bg-background text-foreground">
-      <div
-        className="pointer-events-none fixed inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:24px_32px] opacity-50 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_0%,black_45%,transparent)]"
-        aria-hidden
-      />
-      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-lg flex-col px-4 py-8 md:px-6">
-        <header className="mb-6 flex items-center justify-center gap-4 w-full">
-          <div className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-            <span className="inline-flex size-3 rounded-full bg-primary" />
-            <span>ProjectR Onboarding</span>
-          </div>
-        </header>
-        <main className="flex flex-1 flex-col justify-center pb-10">
-          <MultiStepForm />
-        </main>
-      </div>
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center font-sans">
+      <h1 className="text-2xl font-bold mb-6">Complete your profile</h1>
+      <button
+        onClick={handleLogout}
+        disabled={pending}
+        className="bg-red-500 hover:bg-red-600 disabled:opacity-70 text-white px-6 py-3 rounded-full font-medium transition-colors"
+      >
+        {pending ? "Logging out..." : "Logout"}
+      </button>
     </div>
   );
 }

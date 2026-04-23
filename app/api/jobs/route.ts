@@ -1,13 +1,18 @@
+/*
 import prisma from "@/lib/prisma";
-import { createClient } from "@/lib/supabase/server";
+import { authClient } from "@/lib/auth-client";
+import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
+  const { data: session, error: authError } = await authClient.getSession({
+    fetchOptions: {
+      headers: await headers(),
+    },
+  });
+
+  const user = session?.user;
+
 
   if (authError || !user) {
     return NextResponse.json(
@@ -63,3 +68,4 @@ export async function GET(request: NextRequest) {
     );
   }
 }
+*/

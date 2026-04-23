@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn, timeAgo } from "@/lib/utils";
@@ -72,8 +72,7 @@ export default function DashboardPage() {
   }, [page]);
 
   const handleSignOut = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut({ scope: "local" });
+    await authClient.signOut();
     router.push("/");
   };
 
