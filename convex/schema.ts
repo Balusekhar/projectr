@@ -41,9 +41,6 @@ export default defineSchema({
     employmentTypeId: v.id("employment_types"),
     experienceId: v.id("experience_levels"),
     workLocationId: v.id("work_locations"),
-    
-    // Many-to-many relationship (Array of IDs in Convex)
-    jobRoles: v.array(v.id("job_roles")),
   })
     // Indexes for fast relational querying
     .index("by_employmentType", ["employmentTypeId"])
@@ -57,9 +54,6 @@ export default defineSchema({
     visaSponsorship: v.boolean(),
     jobSkills: v.array(v.string()),
     
-    // Many-to-many relationship
-    jobRoles: v.array(v.id("job_roles")),
-    
     // One-to-many relationships
     workLocationId: v.id("work_locations"),
     employmentTypeId: v.id("employment_types"),
@@ -72,4 +66,22 @@ export default defineSchema({
     .index("by_workLocation", ["workLocationId"])
     .index("by_employmentType", ["employmentTypeId"])
     .index("by_source", ["sourceId"]),
+
+  // Explicit Join Table: Users <-> Job Roles
+  user_job_roles: defineTable({
+    userId: v.id("users"),
+    jobRoleId: v.id("job_roles"),
+  })
+    .index("by_user", ["userId"])
+    .index("by_role", ["jobRoleId"])
+    .index("by_user_and_role", ["userId", "jobRoleId"]),
+
+  // Explicit Join Table: Jobs <-> Job Roles
+  job_job_roles: defineTable({
+    jobId: v.id("jobs"),
+    jobRoleId: v.id("job_roles"),
+  })
+    .index("by_job", ["jobId"])
+    .index("by_role", ["jobRoleId"])
+    .index("by_job_and_role", ["jobId", "jobRoleId"]),
 });

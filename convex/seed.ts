@@ -3,6 +3,13 @@ import { mutation } from "./_generated/server";
 export const seed = mutation({
   args: {},
   handler: async (ctx) => {
+    // -- Cleanup existing jobs and join tables for a clean seed --
+    const oldJobs = await ctx.db.query("jobs").collect();
+    for (const job of oldJobs) await ctx.db.delete(job._id);
+
+    const oldJobRoles = await ctx.db.query("job_job_roles").collect();
+    for (const role of oldJobRoles) await ctx.db.delete(role._id);
+
     // -- Lookup tables --
 
     const jobRoleNames = [
@@ -333,34 +340,32 @@ export const seed = mutation({
     ];
 
     for (const job of jobsData) {
-      // Check if job already exists so we don't duplicate on re-runs
-      const existingJob = await ctx.db
-        .query("jobs")
-        .filter((q) =>
-          q.and(
-            q.eq(q.field("title"), job.title),
-            q.eq(q.field("company"), job.company)
-          )
-        )
-        .first();
+      // Create the job record
+      const jobId = await ctx.db.insert("jobs", {
+        title: job.title,
+        description: job.description,
+        location: job.location,
+        visaSponsorship: job.visaSponsorship,
+        jobSkills: job.jobSkills,
+        workLocationId: locMap[job.workLocation],
+        employmentTypeId: empMap[job.employmentType],
+        sourceId: srcMap[job.source],
+        applicationUrl: job.applicationUrl,
+        company: job.company,
+      });
 
-      if (!existingJob) {
-        await ctx.db.insert("jobs", {
-          title: job.title,
-          description: job.description,
-          location: job.location,
-          visaSponsorship: job.visaSponsorship,
-          jobSkills: job.jobSkills,
-          workLocationId: locMap[job.workLocation],
-          employmentTypeId: empMap[job.employmentType],
-          sourceId: srcMap[job.source],
-          applicationUrl: job.applicationUrl,
-          company: job.company,
-          jobRoles: job.roles.map((r) => roleMap[r]),
-        });
+      // Insert into explicit join table
+      for (const r of job.roles) {
+        const roleId = roleMap[r];
+        if (roleId) {
+          await ctx.db.insert("job_job_roles", {
+            jobId: jobId,
+            jobRoleId: roleId,
+          });
+        }
       }
     }
 
-    return "Seed complete!";
+    return "Seed complete! Explicit join tables populated.";
   },
 });
