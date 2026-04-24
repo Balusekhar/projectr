@@ -14,7 +14,7 @@ export function GetStartedButton() {
   setPending(true);
     const {data, error} = await authClient.signIn.social({
       provider: "google",
-      callbackURL: `${window.location.origin}/onboarding`,
+      callbackURL: `${window.location.origin}/dashboard`,
     },
      {
 			onSuccess: (ctx) => {
