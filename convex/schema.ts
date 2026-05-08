@@ -4,7 +4,6 @@ import { tables as authTables } from "./betterAuth/schema";
 
 // The defineSchema method expects an object containing your table definitions.
 export default defineSchema({
-
   employment_types: defineTable({
     employmentType: v.string(),
   }),
@@ -36,7 +35,7 @@ export default defineSchema({
     onboardingStatus: v.optional(v.boolean()),
     linkedinUrl: v.optional(v.string()),
     visaSponsorship: v.boolean(),
-    
+
     // Relationships (Using Convex IDs instead of Ints)
     employmentTypeId: v.id("employment_types"),
     experienceId: v.id("experience_levels"),
@@ -53,12 +52,12 @@ export default defineSchema({
     location: v.string(), // e.g. "Remote", "New York"
     visaSponsorship: v.boolean(),
     jobSkills: v.array(v.string()),
-    
+
     // One-to-many relationships
     workLocationId: v.id("work_locations"),
     employmentTypeId: v.id("employment_types"),
     sourceId: v.id("job_sources"),
-    
+
     applicationUrl: v.optional(v.string()),
     company: v.string(),
   })
@@ -84,4 +83,21 @@ export default defineSchema({
     .index("by_job", ["jobId"])
     .index("by_role", ["jobRoleId"])
     .index("by_job_and_role", ["jobId", "jobRoleId"]),
+
+  oxylabs_jobs: defineTable({
+    oxylabsJobId: v.string(),
+    cronJobId: v.string(),
+    jobBoard: v.optional(v.string()),
+    submittedUrl: v.optional(v.string()),
+    submittedQuery: v.optional(v.string()),
+    status: v.union(
+      v.literal("pending"),
+      v.literal("completed"),
+      v.literal("faulted"),
+    ),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_oxylabsJobId", ["oxylabsJobId"])
+    .index("by_cronJobId", ["cronJobId"]),
 });

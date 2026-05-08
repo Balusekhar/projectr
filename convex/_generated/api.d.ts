@@ -9,6 +9,7 @@
  */
 
 import type * as http from "../http.js";
+import type * as jobs from "../jobs.js";
 import type * as seed from "../seed.js";
 
 import type {
@@ -19,6 +20,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   http: typeof http;
+  jobs: typeof jobs;
   seed: typeof seed;
 }>;
 
